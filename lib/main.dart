@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:timezone/data/latest.dart' as tz; // Required for Timezones
-
-// Relative imports to ensure they work regardless of project name
+import 'package:timezone/data/latest.dart' as tz;
 import 'provider/medicine_provider.dart';
 import 'service/notification_service.dart';
 import 'screens/home_screen.dart';
 
 void main() async {
-  // 1. Ensure Flutter bindings are initialized first
+
   WidgetsFlutterBinding.ensureInitialized();
 
   // 2. Initialize the Timezone Database
