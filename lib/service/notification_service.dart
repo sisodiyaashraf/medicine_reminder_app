@@ -46,8 +46,9 @@ class NotificationService {
     }
 
     // 3. Setup Notification Settings
+    // CRITICAL FIX: Changed to @mipmap/ic_launcher to prevent crashes on real devices
     const AndroidInitializationSettings initializationSettingsAndroid =
-    AndroidInitializationSettings('@drawable/launch_background');
+    AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings initializationSettingsDarwin =
     DarwinInitializationSettings(
@@ -64,7 +65,6 @@ class NotificationService {
     await flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (details) {
-        // Handle notification tap logic here if needed
         print("🔔 Notification tapped: ${details.payload}");
       },
     );
@@ -114,11 +114,14 @@ class NotificationService {
         scheduledDate,
         const NotificationDetails(
           android: AndroidNotificationDetails(
-            'med_channel_alarm_v2', // Match your working channel ID
+            'med_channel_alarm_v3', // UPDATED ID to force settings refresh
             'Medicine Alarm Clock',
             importance: Importance.max,
             priority: Priority.high,
-            icon: '@drawable/launch_background',
+
+            // CRITICAL FIX: Use app icon. 'launch_background' causes crashes.
+            icon: '@mipmap/ic_launcher',
+
             channelShowBadge: true,
             enableLights: true,
             enableVibration: true,

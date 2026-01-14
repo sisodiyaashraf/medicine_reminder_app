@@ -16,17 +16,14 @@ android {
     }
 
     kotlinOptions {
-        // FIX 1: Use simple string "17" to avoid deprecation warnings
         jvmTarget = "17"
     }
 
     defaultConfig {
         applicationId = "com.example.medicine_reminder_app"
-        // Recommended minSdk for local_notifications
         minSdk = flutter.minSdkVersion
         targetSdk = 36
 
-        // FIX 2: Use .toInt() for Kotlin (Groovy uses .toInteger())
         versionCode = flutter.versionCode.toInt()
         versionName = flutter.versionName
     }
@@ -34,6 +31,17 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("debug")
+
+            // Keep these false to prevent crashes for now
+            isMinifyEnabled = false
+            isShrinkResources = false
+
+            // --- ADDED: Link the ProGuard file here ---
+            // This prepares your app for future optimization
+            proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro"
+            )
         }
     }
 }
